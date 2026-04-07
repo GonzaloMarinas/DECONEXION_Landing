@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Conexión México – Aliado Estratégico en TI</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-main: #428BCA;
+    --blue-dark: #004381;
+    --blue-light: #E8F3FC;
+    --blue-mid: #2D6DA8;
+    --gray-bg: #F8F9FA;
+    --text-dark: #1A2A40;
+    --text-muted: #5A6A7E;
+    --white: #ffffff;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    line-height: 1.6;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #003466 0%, #004381 40%, #1565a8 70%, #1e7fc2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo-wrap {
+    margin-bottom: 36px;
+  }
+
+  .logo-img {
+    height: 64px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  .logo-text {
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span {
+    color: #5DB8F0;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 42px;
+    align-items: center;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .intro-block {
+    width: 100%;
+    max-width: 680px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 40px 44px;
+    margin-bottom: 28px;
+    text-align: left;
+    backdrop-filter: blur(4px);
+  }
+
+  .intro-block p {
+    color: rgba(255,255,255,0.92);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.85;
+    margin-bottom: 16px;
+  }
+
+  .intro-block p:last-child { margin-bottom: 0; }
+
+  .intro-block p strong {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .hero-right {
+    display: flex;
+    justify-content: center;
+  }
+
+  .video-wrap {
+    width: 100%;
+    max-width: 560px;
+    background: rgba(0,0,0,0.35);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.2);
+  }
+
+  .video-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(145deg, #0a2847 0%, #0d3a6b 50%, #0a2847 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .video-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    position: absolute;
+    inset: 0;
+  }
+
+  .play-btn {
+    width: 72px;
+    height: 72px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .play-btn:hover { transform: scale(1.08); background: #fff; }
+
+  .play-btn svg { margin-left: 4px; }
+
+  .video-caption {
+    padding: 14px 20px;
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+
+  .cta-pill {
+    display: inline-block;
+    background: linear-gradient(90deg, #428BCA, #62AADF);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 15px 38px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .cta-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(66,139,202,0.5);
+  }
+
+  /* ─── BANNER ─── */
+  .banner-strip {
+    background: linear-gradient(90deg, #004381, #428BCA);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .banner-strip p {
+    color: rgba(255,255,255,0.93);
+    font-size: 14px;
+    font-weight: 500;
+    max-width: 600px;
+    line-height: 1.55;
+  }
+
+  .ghost-btn {
+    flex-shrink: 0;
+    background: transparent;
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.7);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 28px;
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+
+  .ghost-btn:hover { background: rgba(255,255,255,0.12); }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 80px 40px;
+  }
+
+  .section-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--blue-dark);
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+
+  .section-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 48px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ─── SATISFACCIÓN ─── */
+  .satisfaccion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .satisfaccion-left .eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue-main);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .satisfaccion-left h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--blue-dark);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .satisfaccion-left p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .outline-btn {
+    display: inline-block;
+    color: var(--blue-dark);
+    border: 1.5px solid var(--blue-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 11px 28px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .outline-btn:hover { background: var(--blue-dark); color: #fff; }
+
+  .solutions-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .solutions-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .arrow-circle {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--blue-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arrow-circle svg { display: block; }
+
+  /* ─── QUÉ HACEMOS ─── */
+  .que-hacemos {
+    background: var(--gray-bg);
+  }
+
+  .que-hacemos .section-title { text-align: center; }
+  .que-hacemos .section-subtitle { text-align: center; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .service-card {
+    background: var(--blue-main);
+    border-radius: 14px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(66,139,202,0.35);
+  }
+
+  .service-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-card h3 {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .service-card ul {
+    list-style: none;
+    text-align: left;
+  }
+
+  .service-card ul li {
+    color: rgba(255,255,255,0.85);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+    padding: 3px 0;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .service-card ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ─── BENEFICIOS ─── */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .benefit-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 32px 24px;
+    border-bottom: 3px solid var(--blue-main);
+    box-shadow: 0 2px 16px rgba(0,67,129,0.07);
+    transition: box-shadow 0.2s;
+  }
+
+  .benefit-card:hover {
+    box-shadow: 0 8px 32px rgba(0,67,129,0.13);
+  }
+
+  .benefit-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--blue-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .benefit-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin-bottom: 8px;
+  }
+
+  .benefit-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ─── CTA BAND ─── */
+  .cta-band {
+    background: linear-gradient(90deg, #1a5a9e 0%, #428BCA 100%);
+    padding: 56px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .cta-band-text h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.3;
+    max-width: 560px;
+  }
+
+  .cta-band-text p {
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  .cta-white-btn {
+    flex-shrink: 0;
+    background: #fff;
+    color: var(--blue-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 13px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s;
+    white-space: nowrap;
+  }
+
+  .cta-white-btn:hover { transform: scale(1.04); }
+
+  /* ─── PARTNERS ─── */
+  .partners { background: #fff; }
+
+  .partners .section-title { text-align: center; }
+  .partners .section-subtitle {
+    text-align: center;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .partner-logo {
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 88px;
+    transition: box-shadow 0.15s;
+  }
+
+  .partner-logo:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+
+  .partner-logo span {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+
+  .partner-logo img {
+    max-width: 100%;
+    max-height: 38px;
+    object-fit: contain;
+    filter: grayscale(10%);
+  }
+
+  /* ─── CERTS ─── */
+  .certs-row {
+    background: var(--gray-bg);
+    padding: 32px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cert-badge {
+    width: 48px;
+    height: 48px;
+    background: var(--blue-dark);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .cert-item span {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 992px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .hero-left,
+    .hero-right {
+      align-items: center;
+    }
+
+    .intro-block {
+      text-align: center;
+    }
+
+    .cta-pill {
+      align-self: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    section { padding: 60px 20px; }
+    .satisfaccion-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .partners-grid { grid-template-columns: repeat(3, 1fr); }
+    .banner-strip, .cta-band { flex-direction: column; text-align: center; padding: 28px 24px; }
+    .intro-block { padding: 28px 24px; }
+    .satisfaccion-left h2 { font-size: 26px; }
+    .certs-row { padding: 28px 20px; }
+  }
+
+  @media (max-width: 480px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .partners-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HERO / INTRO ─── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="logo-wrap">
+      <div class="logo-text">Business<span>Conexión</span></div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="intro-block">
+          <p>Hola <strong>{{nombre}}</strong>,</p>
+          <p>He estado revisando <strong>{{empresa}}</strong>, vuestro ámbito de aplicación y operativa, y he preparado este vídeo rápido para enseñarte algo que estamos viendo cada vez más en empresas con infraestructura IT crítica.</p>
+          <p>Muchas organizaciones tienen procesos muy optimizados, pero la ciberseguridad sigue dependiendo de soluciones parcheadas o sistemas reactivos que acaban generando exposición, costes ocultos y brechas operativas.</p>
+          <p>Dale al play y te cuento la idea.</p>
+        </div>
+
+        <a href="#partners" class="cta-pill">Ver socios tecnológicos →</a>
+      </div>
+
+      <div class="hero-right">
+        <div class="video-wrap">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=60" alt="Business Conexión – IT Solutions Video" onerror="this.style.display='none'">
+            <div class="play-btn" onclick="alert('Aquí va tu vídeo embebido')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <path d="M8 5v14l11-7L8 5z" fill="#004381"/>
+              </svg>
+            </div>
+          </div>
+          <div class="video-caption">Business Conexión México · Soluciones IT para infraestructura crítica</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BANNER STRIP ─── -->
+<div class="banner-strip">
+  <p>Potenciamos el negocio de nuestros clientes integrando las mejores soluciones de Tecnologías de Información, superando siempre sus expectativas.</p>
+  <a href="#partners" class="ghost-btn">Ver marcas aliadas</a>
+</div>
+
+<!-- ─── SATISFACCIÓN / SOLUCIONES ─── -->
+<section>
+  <div class="container">
+    <div class="satisfaccion-grid">
+      <div class="satisfaccion-left">
+        <p class="eyebrow">Nuestro compromiso</p>
+        <h2>Satisfacción<br>Garantizada</h2>
+        <p>Más de una década acompañando a empresas en México con soluciones de TI de clase mundial. Desde infraestructura en la nube hasta ciberseguridad, siempre con el respaldo de las marcas líderes del mercado.</p>
+        <a href="#partners" class="outline-btn">Nuestras Soluciones</a>
+      </div>
+      <ul class="solutions-list">
+        <li>
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Transformación Digital
+        </li>
+        <li>
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Conexión Digital y Comunicaciones
+        </li>
+        <li>
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Cómputo en la Nube (Multi-Cloud / Híbrida)
+        </li>
+        <li>
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Modernización del Data Center
+        </li>
+        <li>
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Ciberseguridad Integral
+        </li>
+        <li>
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Servicios Administrados y Soporte
+        </li>
+        <li>
+          <div class="arrow-circle">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Financiamiento y Arrendamiento de Equipos
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ─── QUÉ HACEMOS ─── -->
+<section class="que-hacemos">
+  <div class="container">
+    <h2 class="section-title">¿Qué Hacemos?</h2>
+    <p class="section-subtitle">Soluciones tecnológicas integrales para cada capa de tu infraestructura IT</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 8C10 8 6 12 6 16C6 20 10 22 16 22C22 22 26 20 26 16C26 12 22 8 16 8Z" stroke="white" stroke-width="1.8" fill="none"/>
+            <path d="M8 20C5 22 4 25 6 27" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M24 20C27 22 28 25 26 27" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="3" fill="white" opacity="0.8"/>
+          </svg>
+        </div>
+        <h3>Nube e Infraestructura</h3>
+        <ul>
+          <li>Servidores y Almacenamiento en la Nube</li>
+          <li>Multi-Nube y Nubes Híbridas</li>
+          <li>Soluciones VMware</li>
+          <li>Data Center as a Service (APEX)</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect x="5" y="7" width="22" height="6" rx="2" stroke="white" stroke-width="1.8" fill="none"/>
+            <rect x="5" y="17" width="22" height="6" rx="2" stroke="white" stroke-width="1.8" fill="none"/>
+            <circle cx="24" cy="10" r="1.5" fill="white"/>
+            <circle cx="24" cy="20" r="1.5" fill="white"/>
+          </svg>
+        </div>
+        <h3>Servidores Dell &amp; Data Center</h3>
+        <ul>
+          <li>Servidores Dell PowerEdge</li>
+          <li>Almacenamiento Dell EMC</li>
+          <li>Backup y Recuperación</li>
+          <li>Infraestructura Hiperconvergente</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M6 26L10 20H22L26 26" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="10" y="10" width="12" height="10" rx="2" stroke="white" stroke-width="1.8" fill="none"/>
+            <path d="M14 7h4M16 7V10" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Cómputo Personal &amp; Edge</h3>
+        <ul>
+          <li>Desktops, Laptops y Workstations Dell</li>
+          <li>Soluciones Edge por Industria</li>
+          <li>Renovación Tecnológica</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="8" cy="16" r="2.5" stroke="white" stroke-width="1.8" fill="none"/>
+            <circle cx="24" cy="8" r="2.5" stroke="white" stroke-width="1.8" fill="none"/>
+            <circle cx="24" cy="24" r="2.5" stroke="white" stroke-width="1.8" fill="none"/>
+            <path d="M10.2 14.9L21.8 9.5M10.2 17.1L21.8 22.5" stroke="white" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3>Redes y Conectividad</h3>
+        <ul>
+          <li>Switches de Data Center y Campus</li>
+          <li>SD-WAN y NSX</li>
+          <li>Redes Definidas por Software</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 5L7 9v8c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V9L16 5z" stroke="white" stroke-width="1.8" fill="none"/>
+            <path d="M12 16l2.5 2.5L20 13" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Ciberseguridad</h3>
+        <ul>
+          <li>Seguridad de Redes y al Borde</li>
+          <li>Seguridad de Datos y Aplicaciones</li>
+          <li>Seguridad en la Nube (Sophos, etc.)</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="5" stroke="white" stroke-width="1.8" fill="none"/>
+            <path d="M16 8V6M16 26v-2M8 16H6M26 16h-2" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10.3 10.3L8.9 8.9M23.1 23.1l-1.4-1.4M21.7 10.3l1.4-1.4M8.9 23.1l1.4-1.4" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Servicios Profesionales</h3>
+        <ul>
+          <li>Consultoría e Instalación</li>
+          <li>Servicios Administrados</li>
+          <li>Soporte, Garantía y Certificación</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── BENEFICIOS ─── -->
+<section style="background: var(--gray-bg);">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Beneficios de Trabajar con Nosotros</h2>
+    <p class="section-subtitle" style="text-align:center;">Por qué más de 200 empresas en México confían en Business Conexión</p>
+
+    <div class="benefits-grid">
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" fill="#428BCA"/>
+          </svg>
+        </div>
+        <h3>Costo Accesible</h3>
+        <p>Modelos de financiamiento y arrendamiento flexibles que se adaptan al presupuesto de tu empresa sin sacrificar calidad.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.3l7.5 3.75L12 11.8 4.5 8.05 12 4.3zM4 9.7l7 3.5V20L4 16.5V9.7zm9 10.3v-6.8l7-3.5v6.8L13 20z" fill="#428BCA"/>
+          </svg>
+        </div>
+        <h3>Expertise Certificado</h3>
+        <p>Equipo con certificaciones Dell, VMware, Microsoft y Sophos. Más de 10 años resolviendo retos de infraestructura IT crítica.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z" fill="#428BCA"/>
+          </svg>
+        </div>
+        <h3>Escalabilidad</h3>
+        <p>Soluciones que crecen junto a tu empresa. Desde pymes hasta grandes corporativos, nuestra arquitectura se adapta a tu ritmo.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14l-4-4 1.41-1.41L11 13.17l6.59-6.59L19 8l-8 8z" fill="#428BCA"/>
+          </svg>
+        </div>
+        <h3>Profesionalidad</h3>
+        <p>Procesos basados en mejores prácticas ITIL. Comprometidos con los SLAs acordados y la entrega en tiempo y forma.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" fill="#428BCA"/>
+          </svg>
+        </div>
+        <h3>Fácil Implementación</h3>
+        <p>Onboarding guiado y soporte continuo. Minimizamos el tiempo de despliegue para que tu operación no se detenga.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" fill="#428BCA"/>
+          </svg>
+        </div>
+        <h3>Seguimiento Continuo</h3>
+        <p>Account Manager dedicado y reportes periódicos. Tu infraestructura siempre monitorizada, nunca desamparada.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA BAND ─── -->
+<div class="cta-band" id="alianza">
+  <div class="cta-band-text">
+    <h2>Tu infraestructura IT merece un aliado estratégico, no solo un proveedor.</h2>
+    <p>Hablemos de lo que necesita tu empresa. Sin compromiso, con resultados.</p>
+  </div>
+  <a href="#partners" class="cta-white-btn">Ver partners tecnológicos →</a>
+</div>
+
+<!-- ─── PARTNERS ─── -->
+<section class="partners" id="partners">
+  <div class="container">
+    <h2 class="section-title">Nuestros Socios Tecnológicos</h2>
+    <p class="section-subtitle">Tenemos el orgullo de vender y representar las siguientes marcas líderes en el mercado.</p>
+
+    <div class="partners-grid">
+      <div class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:14px;font-weight:700;color:#004381;">Microsoft</span>
+      </div>
+
+      <div class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/48/Dell_Logo.svg" alt="Dell" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:14px;font-weight:700;color:#004381;">Dell</span>
+      </div>
+
+      <div class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/VMware_by_Broadcom_logo.svg" alt="VMware" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:14px;font-weight:700;color:#004381;">VMware</span>
+      </div>
+
+      <div class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/54/Sophos_logo.svg" alt="Sophos" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:14px;font-weight:700;color:#004381;">Sophos</span>
+      </div>
+
+      <div class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Veeam_logo.svg" alt="Veeam" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:14px;font-weight:700;color:#004381;">Veeam</span>
+      </div>
+
+      <div class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Cisco_logo_blue_2016.svg" alt="Cisco" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:14px;font-weight:700;color:#004381;">Cisco</span>
+      </div>
+
+      <div class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/62/Fortinet_logo.svg" alt="Fortinet" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:14px;font-weight:700;color:#004381;">Fortinet</span>
+      </div>
+
+      <div class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Lenovo_logo_2015.svg" alt="Lenovo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:14px;font-weight:700;color:#004381;">Lenovo</span>
+      </div>
+
+      <div class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/HP_logo_2012.svg" alt="HP" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:14px;font-weight:700;color:#004381;">HP</span>
+      </div>
+
+      <div class="partner-logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c9/Intel-logo.svg" alt="Intel" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span style="display:none;font-size:14px;font-weight:700;color:#004381;">Intel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CERTS ─── -->
+<div class="certs-row">
+  <div class="cert-item">
+    <div class="cert-badge">D&B</div>
+    <span>DUNS NUMBER<br>951626504</span>
+  </div>
+  <div class="cert-item">
+    <div class="cert-badge">TRAC</div>
+    <span>TRAC NUMBER<br>4-14-699-3925-38</span>
+  </div>
+  <div class="cert-item" style="color: var(--text-muted); font-size:12px; text-align:center;">
+    <span>© 2025 Business Conexión México · <a href="https://www.dconexion.mx" style="color: var(--blue-main);">dconexion.mx</a></span>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = a.getAttribute('href');
+      if (target && target.startsWith('#')) {
+        const el = document.querySelector(target);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
